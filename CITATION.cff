@@ -9,6 +9,7 @@ authors:
     email: zabc@njtech.edu.cn
     orcid: "https://orcid.org/0009-0001-2523-700X"
 date-released: "2026-12-19"
+doi: "10.5281/zenodo.25415670"
 license: MIT
 repository-code: "https://github.com/shiwei-math/kwise-independence-all-ones-sharp"
 keywords:
@@ -27,4 +28,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0001-2523-700X"
   year: 2026
   date-released: "2026-12-19"
+  doi: "10.5281/zenodo.25415670"
   url: "https://github.com/shiwei-math/kwise-independence-all-ones-sharp"

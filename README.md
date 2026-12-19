@@ -3,7 +3,7 @@
 **Shiwei Chen**<br>
 Nanjing Tech University, Nanjing 211816, China<br>
 [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) / [ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X)<br>
-December 19, 2026
+December 19, 2026 | DOI: [10.5281/zenodo.25415670](https://doi.org/10.5281/zenodo.25415670)
 
 [Read the paper](main.pdf) &middot; [LaTeX source](main.tex) &middot; [Exact verifier](verify_certificates.py) &middot; [Citation](CITATION.cff)
 
