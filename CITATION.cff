@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using the results or the accompanying exact certificates."
+title: "The all-ones probability under limited independence"
+type: software
+authors:
+  - given-names: Shiwei
+    family-names: Chen
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
+    email: zabc@njtech.edu.cn
+    orcid: "https://orcid.org/0009-0001-2523-700X"
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/shiwei-math/kwise-independence-all-ones-sharp"
+keywords:
+  - limited independence
+  - discrete moment problems
+  - Krawtchouk polynomials
+  - binomial tails
+preferred-citation:
+  type: unpublished
+  title: "The all-ones probability under limited independence"
+  authors:
+    - given-names: Shiwei
+      family-names: Chen
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: zabc@njtech.edu.cn
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  date-released: "2026-12-19"
+  url: "https://github.com/shiwei-math/kwise-independence-all-ones-sharp"

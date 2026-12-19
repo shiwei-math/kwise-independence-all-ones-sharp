@@ -1,0 +1,1737 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[left=31mm,right=31mm,top=29mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,66,100}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfauthor={Shiwei Chen},
+  pdftitle={The all-ones probability under limited independence},
+  pdfsubject={Exact conditioning, sharp rates and lattice saturation}]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{The all-ones probability under limited independence}}
+\fancyhead[R]{\small Shiwei Chen}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[lemma]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\KL}[2]{D(#1\Vert #2)}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiref}[1]{\href{https://doi.org/#1}{doi:#1}}
+\title{\bfseries The all-ones probability under\\limited independence}
+\author{Shiwei Chen\\[3pt]
+  \small Nanjing Tech University, Nanjing 211816, China\\
+  \small\href{mailto:zabc@njtech.edu.cn}{\texttt{zabc@njtech.edu.cn}}
+  \quad\small\href{https://orcid.org/0009-0001-2523-700X}{ORCID 0009-0001-2523-700X}}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+How much mass can a $k$-wise independent law of $n$ Bernoulli bits
+place on the all-ones string? Conditioning on successes and applying
+the classical square bound gives a family of binomial tails. We prove
+that every maximizing tail identifies an exact reduction of the
+extremal problem, even at a tie. The best resulting bound is within
+a factor of $512$ of the optimum, uniformly in the length, degree and
+bias. At fair bias the factor is $4$. We determine the exponential
+rate, the stabilization length at fixed deficit up to a square-root
+error, and the threshold at which the zeros of the discrete
+extremizers depart from the doubled Krawtchouk law. On the
+high-bias side we compute the rate of the excess above independence.
+At small degrees a centered square has relative error of order at
+most $k/(np(1-p))$, whereas one-sided perturbation can cost its square
+root. We determine the first-order term under the integer spacing
+constraint.
+\end{abstract}
+
+\section{The endpoint problem}\label{sec:intro}
+
+Let $M(n,k,p)$ be the largest probability that all $n$ bits equal
+one when each set of at most $k$ bits has the product Bernoulli law
+of parameter $p$. Throughout, $0<p<1$ and $0\le k\le n$ are understood,
+with $n,k$ integers. Degree zero imposes total mass alone, so
+$M(n,0,p)=1$, including $n=0$. At $k=n$ we have $M=p^n$.
+Write
+\[
+ q=1-p,\quad b=k\bmod 2,\quad m=\lfloor k/2\rfloor,\quad
+ d=n-k,\quad L=n-b=d+2m.
+\]
+Two upper bounds will be central. Define
+\begin{equation}\label{eq:bounds}
+ F_j=F_j(d,p)=\Prob\{\Bin(d+2j,q)\le j\},\qquad
+ B=\frac{p^n}{F_m},\qquad U=\frac{p^n}{\max_{0\le j\le m}F_j}.
+\end{equation}
+The square bound $B$ first removes the odd degree if present. The
+bound $U$ first conditions on $k-2j$ specified successes and takes
+the best square bound on the remaining bits. Both upper bounds
+follow from Benjamini, Gurel-Gurevich and Peled
+\cite[Theorem 23]{BGP}. The issue is how much of the conditional
+optimum can be attained under the original constraints.
+
+For example, at $(n,k,p)=(12,8,1/4)$ the first maximum is at
+$J=1$. The exact values, certified in Appendix~\ref{app:checks}, are
+\[
+ M=\frac{7}{655360}<U=\frac{1}{77824}<B=\frac{1}{46666}.
+\]
+The improvement from $B$ to $U$ can be exponential. The loss from
+$U$ to $M$ is bounded by a universal factor.
+
+For fixed deficit write $R_n(d,p)=M(n,n-d,p)/p^n$, $n\ge d$.
+Let $N_d(p)$ be the least $n$ from which $R_n(d,p)$ is constant.
+Set $N_d(p)=+\infty$ if there is no such $n$.
+
+\begin{theorem}[Exact conditioning and stabilization]\label{thm:reduce}
+For every $J\in\arg\max_{0\le j\le m}F_j$,
+\begin{equation}\label{eq:reduce}
+ M(n,k,p)=p^{k-2J}M(d+2J,2J,p).
+\end{equation}
+If $p<q$ and $d\ge1$, let
+\[
+ J_0=\max\left\{0,\left\lceil\frac{p(d-1)}{q-p}\right\rceil-1\right\}.
+\]
+Then the earliest maximizing index is $\min(m,J_0)$ and
+\begin{equation}\label{eq:horizon}
+ \frac d{q-p}-O_p(\sqrt d)\ \le\ N_d(p)\ \le\ d+2J_0
+       \ <\ \frac d{q-p}.
+\end{equation}
+The lower estimate holds for the last node $s$ of every optimal
+omitted tuple on the infinite grid, as defined in
+Section~\ref{sec:omitted}.
+\end{theorem}
+
+Equality in \eqref{eq:reduce} concerns optimal values. It supplies
+no extension for an arbitrary conditional optimizer. In the example
+above it reduces the computation from eight moments on twelve bits
+to two moments on six bits.
+
+\begin{theorem}[Uniform finite comparison]\label{thm:finite}
+For every $n,k,p$ in the stated range,
+\begin{equation}\label{eq:main}
+ \boxed{\qquad U/512\ \le\ M(n,k,p)\ \le\ U\ \le\ B.\qquad}
+\end{equation}
+More explicitly, with absolute comparison constants and $a=p/q$
+in the last line,
+\begin{equation}\label{eq:orders}
+ M(n,k,p)\asymp
+ \begin{cases}
+ B, & m\le L\min(p,q),\\
+ p^n, & p\ge q,\ m\ge Lq,\\
+ p^n a^{-d}\bigl(1+\sqrt{da(1-a)}\bigr), & p<q,\ m\ge Lp.
+ \end{cases}
+\end{equation}
+For $p<q$ the lower estimate in the last line holds for every $k$.
+\end{theorem}
+
+Thus $-\log_2 U$ determines $-\log_2 M$ to within nine bits.
+In contrast, $-\log_2 B$ can have error linear in $n$.
+We use natural logarithms below, with $0\log 0=0$. Write $h$
+for binary entropy and $D$ for the Bernoulli Kullback--Leibler
+divergence, given by
+\[
+ h(x)=-x\log x-(1-x)\log(1-x),\qquad
+ \KL{x}{y}=-h(x)-x\log y-(1-x)\log(1-y).
+\]
+
+\subsection{Three asymptotic scales}
+
+A discrete dual vertex of degree $2m$ is a normalized polynomial
+with $2m$ distinct grid zeros in adjacent pairs, as proved in
+Section~\ref{sec:moment}. The competing square minimizes the
+binomial expectation of a normalized polynomial square of degree
+at most $2m$. We count zeros in failure coordinates, scaling both
+location and mass by $1/L$ and counting multiplicities. For odd
+$k$ these definitions refer to the reduced problem on $L$ bits.
+Let $\Theta$ be uniform on $[0,\pi]$ and set
+\begin{equation}\label{eq:lambda}
+ A_s=q+(p-q)s,\quad D_s=2\sqrt{pq\,s(1-s)},\qquad
+ \Lambda_t=\int_0^t\Law(A_s+D_s\cos\Theta)\dd s.
+\end{equation}
+A separate statistic measures the cost of replacing each adjacent
+pair by a double root at its lower member. For $X\sim\Bin(n,p)$ let
+\begin{equation}\label{eq:perturb}
+ \mathcal R_{n,m,p}=
+ \max_{\boldsymbol a}
+ \frac{\E\prod_{i=1}^m(X-a_i)^2}
+      {\E\prod_{i=1}^m(X-a_i)(X-a_i-1)} ,
+ \qquad
+ \substack{a_i\in\{0,\ldots,n-1\}\\ |a_i-a_j|\ge2\ (i\ne j)} .
+\end{equation}
+We use this ratio only when all denominators are positive.
+
+\begin{theorem}[Rates, lattice saturation and rounding]\label{thm:asym}
+Fix $p$ and suppose $n\to\infty$, $k/n\to\alpha=2t$.
+Then
+\begin{equation}\label{eq:rate}
+ \lim -\frac{\log M(n,k,p)}{n}=
+ \begin{cases}
+ h(t)+t\log(q/p),&t\le\min(p,q),\\
+ -2t\log p-(1-2t)\log q,&p<q,\ t\ge p,\\
+ -\log p,&p\ge q,\ t\ge q .
+ \end{cases}
+\end{equation}
+For $p<q$, $L\ge1$ and $m\ge Lp$,
+\begin{equation}\label{eq:window}
+ \frac M B\asymp_p
+ \sqrt{\frac{1+d}{L}}\,\exp\{-L\KL{m/L}{p}\}.
+\end{equation}
+
+The square zero measure converges to $2\Lambda_t$. Every optimal
+discrete vertex has the same limiting zero measure as the square
+exactly when $t\le\min(p,q)$. Above this threshold the doubled
+density exceeds one on an interval. The discrete limit is given in
+Proposition~\ref{prop:lattice}.
+
+For $p>q$, $d\ge1$ and $d/n\to\delta\in[0,\kappa]$, where
+$\kappa=p-q$, put $A=(\kappa^{-1}+\kappa)/2$ and
+$D=(\kappa^{-1}-\kappa)/2$. Then
+\begin{align}
+ \lim -\frac1n\log\left(\frac{M}{p^n}-1\right)
+ &= I_p(\delta)=\int_\delta^\kappa
+       \arcosh\left(\frac{1/u-A}{D}\right)\dd u,\label{eq:excess}\\
+ I_p(\delta)&\sim\frac{2\sqrt 2}{3\kappa\sqrt D}
+                   (\kappa-\delta)^{3/2}\quad(\delta\uparrow\kappa).
+ \label{eq:onset}
+\end{align}
+In particular $I_p(0)=\log(p/q)$.
+
+Finally, allowing the bias to vary, for $L\ge1$ and $m/(Lpq)\to0$,
+\begin{equation}\label{eq:small}
+ 1\le B/M\le 1+O(m/(Lpq)).
+\end{equation}
+For $m\ge1$, $V=npq$ and $m/V\to0$, the sharp first-order cost in
+\eqref{eq:perturb} is
+\begin{equation}\label{eq:hermite}
+ \mathcal R_{n,m,p}=1+\frac{\gamma_{m+1}}{2\sqrt V}+O(m/V),
+\end{equation}
+where $\gamma_{m+1}$ is the largest zero of the monic probabilists'
+Hermite polynomial of degree $m+1$. The errors in
+\eqref{eq:small} and \eqref{eq:hermite} are absolute.
+\end{theorem}
+
+\begin{theorem}[Fair bits]\label{thm:fair}
+For every integer $r$ with $0\le 2r\le n$, put
+$M_r=\sum_{j=0}^r\binom nj$. Then
+\begin{equation}\label{eq:fair}
+ \frac1{4M_r}\le M(n,2r,1/2)\le\frac1{M_r},\qquad
+ M(n,2r,1/2)M_r=1-O(r/n)\quad(r=o(n)).
+\end{equation}
+\end{theorem}
+
+The same factor applies to the optimal matched query power of
+Construction C4 in \emph{Oracle Distillation} \cite{SC}. We prove
+this in Section~\ref{sec:fair}. We do not claim optimality of the
+constants $4$ or $512$.
+
+
+\subsection{Relation to earlier results and proof outline}
+
+The square estimate and the order $p^n$ for $m\ge Lq$ are due to
+Benjamini, Gurel-Gurevich and Peled
+\cite[Theorem 23 and Corollary 24]{BGP}. Applying their estimate
+after conditioning gives $U$ immediately. We claim no novelty for
+either upper bound. Peled, Yadin and Yehudayoff (PYY)
+\cite[Theorem 1.1]{PYY} proved, for positive even $k$ at most a
+small constant times $V-1$, a lower multiplier on $B$ of the form
+\[
+ \frac{c_3}{k}\exp\left(-\frac{c_2 k}{V_0((V-1)/k)}\right),
+ \qquad V_0(x)=\exp\sqrt{\log x\log\log x}.
+\]
+Their Theorem 4.1 controls the perturbation in \eqref{eq:perturb}.
+The four questions in \cite[Section 6, p.~25 of v3]{PYY} distinguish
+the value of the original optimum, its ratio to the relaxed value,
+similarity of the optimizers and the cost of perturbation. We return
+to the scope of our answers in Section~\ref{sec:limits}.
+
+Berend, Ernst, Kontorovich and Kumar \cite{BEKK} give the odd
+reduction in (6), the binomial moment program and paired bases in
+Section 3, including the earlier work of Boros and Pr\'ekopa, and
+Bonferroni bounds and exact end intervals in Theorems 2.1--2.7.
+In particular, for $2\le k<n$ they characterize $M=p^k$ by
+$p\le 1/(d+1)$. Their end intervals include further exact formulas
+on both sides. A change in the maximizing tail in \eqref{eq:bounds}
+need not mark a change of optimal basis.
+
+We use Hermann's reflection of weighted supports
+\cite[Theorem 1 and Lemma 2]{Hermann} and several observations of
+Osmonaj \cite{Osm}. In particular, omitted-node parity and
+alternating interpolation appear in Section 3 of \cite{Osm}, spectral
+trapping in (6.1), and the lowering operator and centered difference
+of squares in the proof of Lemma 6.1. We give the details with our
+normalizations. The link with Wiener interpolation discussed in
+Section~\ref{sec:wiener} gives a prior route to a fixed-bias lower
+bound. Our uniform comparison uses only finite binomial estimates.
+
+The argument has two distinct steps. First a missing initial pair of
+dual zeros forces the smallest eigenvalue of a compressed multiplication
+operator to be at least one. Evaluating its characteristic polynomial
+at one detects exactly the sign of a binomial increment. Second, in
+the reduced problem a tridiagonal quadratic form controls the two
+endpoint evaluations of a paired product. Alternating sums control
+the form when the off-diagonal term has the unfavorable sign. These
+steps prove \eqref{eq:reduce} and \eqref{eq:main}. Finite estimates
+then give the horizon and the rates. The zero laws require extra
+information because even a single exceptional omitted site can
+affect the excess in \eqref{eq:excess}.
+
+\section{The moment problem and its two upper bounds}\label{sec:moment}
+
+\subsection{Dual vertices and equality of the optima}
+
+Averaging over permutations preserves the endpoint probability.
+Conditional on the success count $X$, a uniformly chosen subset of
+size $X$ gives the corresponding exchangeable law. The probability
+of successes on a given $i$-set is $\E\binom Xi/\binom ni$.
+Inclusion-exclusion recovers every pattern of at most $k$ bits.
+Thus feasibility is precisely agreement through degree $k$ with
+$\Bin(n,p)$, since the binomial polynomials form a basis. In failure
+coordinates the reference law is $\Bin(n,q)$. Denote expectation
+under $\Bin(n,p)$ by $\E_{n,p}$.
+
+\begin{lemma}\label{lem:vertex}
+One has
+\[
+ M(n,k,p)=\min_f\E_{n,p}f(X),\qquad
+ \deg f\le k,\quad f(n)=1,\quad f(i)\ge0\quad(0\le i<n).
+\]
+A minimizer can be taken with $k$ distinct grid zeros. From the right
+the zeros occur in adjacent pairs, with a final singleton at zero in
+odd degree. Any such minimizing vertex yields an attaining law by
+interpolation, allowing zero weights.
+\end{lemma}
+\begin{proof}
+Every feasible $f$ majorizes the endpoint indicator on the grid.
+Its objective sublevels are compact because all reference masses are
+positive and the grid evaluations determine $f$. At a minimizer
+with fewer than $k$ zeros, a nonzero polynomial of degree at most $k$
+can vanish at the zeros and at $n$. Both signs of a small perturbation
+by it are feasible, hence its expectation is zero. Continue along
+one sign until a new grid value vanishes. Compactness guarantees
+such a boundary. Repetition yields a minimizer with $k$ distinct
+zeros. A negative interval between consecutive roots can contain no
+integer. In odd degree the negative interval left of the first root
+also contains no grid site. These sign constraints give the pairing.
+
+Let $S$ consist of the zeros and $n$, and let $\ell_t$ be the
+cardinal polynomials on $S$, so $\ell_t(u)=\ind_{\{u=t\}}$ there.
+The weights $w_t=\E_{n,p}\ell_t(X)$ represent the required moments
+by interpolation. For each $t\ne n$, adding a small positive multiple
+of $\ell_t$ to $f$ is feasible, so $w_t\ge0$. Also $\ell_n=f$ and
+$w_n\ge p^n>0$. The weights sum to one and give the claimed law.
+\end{proof}
+
+In odd degree one can write a minimizing vertex as
+$f(x)=(x/n)g(x-1)$, with $g$ feasible on the smaller grid. Conversely
+each feasible $g$ lifts by this formula. Using
+$x\Pr(X=x)=np\Pr(\Bin(n-1,p)=x-1)$ gives
+\begin{equation}\label{eq:odd}
+ M(n,k,p)=p^b M(L,2m,p).
+\end{equation}
+In particular $k=1$ reduces to degree zero.
+
+\subsection{Orthogonal polynomials and compression}
+
+For $0\le j\le s$ define the Krawtchouk polynomial $K_j^s(x)$ by
+\[
+ K_j^s(x)=[z^j]G_s(x,z),\qquad
+ G_s(x,z)=(1+qz)^x(1-pz)^{s-x}.
+\]
+When the parameter changes, the probabilities in this definition
+change with it. The leading coefficient is $1/j!$, by expanding the
+exponential of $x\log((1+qz)/(1-pz))$. The expected product at
+$z,w$ under $\Bin(s,p)$ is $(1+pqzw)^s$. Hence these polynomials
+are orthogonal, with
+\[
+ h_j=\norm{K_j^s}^2=\binom sj(pq)^j,\qquad
+ K_j^s(s)=\binom sj q^j,\qquad v_j=K_j^s(s)/\sqrt{h_j}.
+\]
+Differentiation gives
+\[
+ (x-sp)G_s=(1+(q-p)z-pqz^2)\partial_zG_s+spqzG_s.
+\]
+In the orthonormal basis, multiplication by $x$ has diagonal
+$sp+j(q-p)$ and entry $\sqrt{j(s+1-j)pq}$ on edge $(j-1,j)$.
+
+For $1\le l\le s$, the compression to degrees below $l$ has
+simple eigenvalues in $[0,s]$. The Rayleigh quotient gives the
+inclusion and the nonzero off-diagonal entries determine an
+eigenvector from its first coordinate. For an eigenvalue $\rho$
+and eigenpolynomial $Q$, the polynomial $(x-\rho)Q$ is orthogonal
+to all degrees below $l$, hence a multiple of $K_l^s$. This proves
+that the monic characteristic polynomial is $l!K_l^s$.
+
+For $W=\sum_{j=0}^m v_j^2$ with $m\le s$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:square}
+ \min_{\deg Q\le m,\ Q(s)=1}\E_{s,p} Q^2
+ =\frac1W=\frac{p^s}{\Pr\{\Bin(s,q)\le m\}}.
+\end{equation}
+The coefficient vector at equality is $v/W$. Squares are feasible
+for the dual of degree $2m$ whenever $2m\le s$.
+
+\subsection{Conditioning and the binomial increments}
+
+Condition on $k-2j$ prescribed successes. This event has probability
+$p^{k-2j}$ and any remaining $2j$ coordinates retain their product
+law by division of probabilities. Thus
+\begin{equation}\label{eq:cond}
+ M(n,k,p)\le p^{k-2j}M(d+2j,2j,p)\le p^n/F_j.
+\end{equation}
+This also holds at $j=0$. Taking the minimum proves the upper
+bounds. For $j\ge1$, $s=d+2j$ and $Y\sim\Bin(s-2,q)$, two extra
+trials give
+\begin{align}
+ F_j-F_{j-1}
+ &=p^2\Pr(Y=j)-q^2\Pr(Y=j-1)\notag\\
+ &=\frac{q}{j}\Pr(Y=j-1)\bigl((s-1)p-j\bigr).\label{eq:increment}
+\end{align}
+The sign is that of $p(d-1)-(q-p)j$. For $d\ge1$, $p<q$ this
+gives $J_0$ in Theorem~\ref{thm:reduce}, including a tie when
+$p(d-1)/(q-p)$ is a positive integer. For $d\ge1$, $p\ge q$,
+$m$ is a maximizer, and all indices tie when $p=q$ and $d=1$.
+For $d=0$, $F_0=1$ is the unique maximum.
+
+\section{When conditioning is exact}\label{sec:exact}
+
+\begin{lemma}\label{lem:step}
+Let $s=d+2j$ and $j\ge1$. If $j\ge(s-1)p$, then
+$R_s(d,p)=R_{s-2}(d,p)$. Moreover, if an optimal vertex on
+the success grid is positive at zero, then $j\le(s-1)p$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:cond}, $R_s\le R_{s-2}$. If a minimizing vertex
+vanishes at zero, it has the pair $0,1$. Factor it as
+$x(x-1)g(x-2)/(s(s-1))$. The remaining polynomial is feasible
+on the smaller grid. Applying binomial size bias twice gives
+$M(s,2j,p)\ge p^2 M(s-2,2j-2,p)$.
+
+Otherwise fix a minimizing vertex positive at zero. Equality in its
+majorization forces an attaining count law $\mu$ to have no mass
+at zero. The probability
+\[
+ \nu(x)=\frac{s-x}{sq}\mu(x)
+\]
+is supported on $[1,s-1]$ and agrees with $Y\sim\Bin(s-1,p)$
+through degree $2j-1$. In particular
+\begin{equation}\label{eq:ray}
+ \E[(Y-1)P(Y)^2]=\int(x-1)P(x)^2\dd\nu(x)\ge0
+ \qquad(\deg P<j).
+\end{equation}
+This is the support test of \cite[(6.1)]{Osm} on the tilted law.
+All eigenvalues of the corresponding compression are at least one.
+Using the characteristic polynomial computed above,
+\[
+ 0\le\frac{K_j^{s-1}(1)}{K_j^{s-1}(0)}
+    =1-\frac{j}{(s-1)p}.
+\]
+Indeed each root $\rho$ contributes $1-1/\rho$ to the ratio.
+The displayed evaluation follows from $G_{s-1}$, and proves the
+second assertion.
+
+Only equality $j=(s-1)p$ remains. Write $K=K_j^{s-1}$.
+Then $P(x)=K(x)/(x-1)$ is a polynomial of degree $j-1$.
+Orthogonality makes \eqref{eq:ray} an equality, so $\nu$ is
+supported on zeros of $K$, including the possible site $1$.
+The original law is supported there and at $s$. All roots of $K$
+are at most $s-1$, so $(K(x)/K(s))^2$ integrates against $\mu$
+to exactly its endpoint mass. By moment matching this square
+attains the discrete minimum. Equations \eqref{eq:square} and
+\eqref{eq:increment} now give
+\[
+ R_s=1/F_j=1/F_{j-1}\ge R_{s-2}.
+\]
+This covers a tie even when the chosen vertex has no initial pair.
+\end{proof}
+
+For $d\ge1$, all increments after any maximizing $J$ are
+nonpositive. Iteration of Lemma~\ref{lem:step} and \eqref{eq:odd}
+prove \eqref{eq:reduce}. For $d=0$ independence gives the identity
+directly. When $p<q$, $d\ge1$, the choice $J=J_0$ is available
+from $n=d+2J_0$ onward. Hence $N_d(p)\le d+2J_0$, and
+$J_0<pd/(q-p)$ proves the strict upper bound in \eqref{eq:horizon}.
+For $d=1$ this gives $N_1(p)=1$. We prove the lower bound in
+Section~\ref{sec:horizon}.
+
+
+\section{A uniform endpoint inequality}\label{sec:finite}
+
+We prove \eqref{eq:main} by comparing a pair product with the
+square optimum at the length selected by Theorem~\ref{thm:reduce}.
+In this section we work at length $n$ and even degree $2m$. Set $W=\sum_{j=0}^m\binom nj(q/p)^j$, so
+$1/W=p^n/F_m$ with $d=n-2m$.
+
+\begin{lemma}\label{lem:local}
+If $m\le n\min(p,q)$ or if $p\ge q$, then
+$M(n,2m,p)\ge 1/(512W)$.
+\end{lemma}
+
+\subsection{The tridiagonal form}
+
+The case $m=0$ is exact. First assume $1\le m\le n\min(p,q)$.
+Up to normalization every paired vertex is $P(x)P(x+1)$, where
+the roots of $P$ are the upper members of the pairs. To retain both
+endpoint evaluations, use the polynomials for one more trial but
+the norms for $n$ trials. Write
+\[
+ N=n+1,\qquad r=q/p,\qquad x_j=\frac j{N-j},\qquad
+ P=\sum_{j=0}^m y_j K_j^N/\sqrt{h_j},\qquad h_j=\binom nj(pq)^j .
+\]
+Put $v_j=\binom nj q^j/\sqrt{h_j}$, $a_j=1+x_j$,
+$e_j=1-x_j/r$, $e=e_m$ and $\lambda=Nq$. In particular
+\[
+ x_m\le\min(r,1/r),\quad 0<e\le e_j\le1,\quad
+ \lambda\ge1,\quad \sum_{j=0}^m v_j^2=W.
+\]
+The generating functions give, with $K_{-1}^n=0$,
+\[
+ K_j^N(x)=K_j^n(x)-pK_{j-1}^n(x),\qquad
+ K_j^N(x+1)=K_j^n(x)+qK_{j-1}^n(x).
+\]
+By orthogonality and $h_{j-1}/h_j=x_j/(pq)$,
+\begin{align}
+ E&=\E_{n,p}[P(X)P(X+1)]\notag\\
+ &=\sum_{j=0}^m(1-x_j)y_j^2+
+    (\sqrt r-1/\sqrt r)\sum_{j=1}^m\sqrt{x_j}\,y_{j-1}y_j,
+       \label{eq:gram}\\
+ P(n+1)&=\sum_{j=0}^m v_j a_j y_j,\qquad
+ P(n)=\sum_{j=0}^m v_j e_j y_j.\label{eq:endpoints}
+\end{align}
+A bound $P(n)P(n+1)\le C WE$ implies the desired lower
+estimate with factor $C$ for that vertex.
+
+\subsection{Summation by parts away from the mean}
+
+Suppose $e\sqrt\lambda\ge1/2$. Set $v_{-1}=0$ and write
+$ve=(v_j e_j)_{j=0}^m$, $va=(v_j a_j)_{j=0}^m$. We have
+\[
+ v_j^2 e_j=v_j^2-v_{j-1}^2,\qquad
+ 0\le e_j-e_{j+1}=\frac{N}{r(N-j)(N-j-1)}
+                    \le\frac4\lambda\quad(j<m).
+\]
+Here $N-j-1\ge N/2$. Put $Z=\norm{ve}_2/\sqrt W$ and
+$R=v_m^2/W$. Summing the first identity gives
+$R=\sum_j v_j^2 e_j/W\le Z$. Summation by parts a second time gives
+\begin{equation}\label{eq:parts}
+ Z^2=eR+\frac1W\sum_{j<m}v_j^2(e_j-e_{j+1})
+        \le eZ+4/\lambda,\qquad
+ Z\le e+2/\sqrt\lambda\le5e.
+\end{equation}
+Also $\norm{va}_2\le2\sqrt W$.
+
+For a sequence $c$ define $S_j(c)=\sum_{i=0}^j(-1)^{j-i}c_i$.
+If $c$ is nonnegative and increasing, then $0\le S_j(c)\le c_j$
+by pairing consecutive terms. This applies to $va$ and to $v$.
+Writing $e_i=e_j+\sum_{l=i}^{j-1}(e_l-e_{l+1})$ yields
+\[
+ |S_j(ve)|\le v_j e_j+\frac4\lambda\sum_{l<j}v_l.
+\]
+Indeed the inner alternating sum ending at $l$ has absolute value
+$S_l(v)$. Since $e_i=(Nq-i)/(q(N-i))\ge(m-i)/\lambda$,
+\[
+ \frac{v_{j-t}}{v_j}=\prod_{i=j-t+1}^j\sqrt{1-e_i}
+       \le\exp\left(-\frac{t(t-1)}{4\lambda}\right)
+       \quad(1\le t\le j).
+\]
+The sum of the upper bounds is at most
+$1+\int_0^\infty\exp(-u^2/(4\lambda))\dd u
+ =1+\sqrt{\pi\lambda}\le3\sqrt\lambda$.
+Consequently
+\begin{equation}\label{eq:alt}
+ \norm{S(va)}_2\le 2\sqrt W,\qquad
+ \frac{\norm{S(ve)}_2}{\sqrt W}
+   \le Z+\frac{12}{\sqrt\lambda}\le29e.
+\end{equation}
+
+If $r\le1$, using $\sum_{j=1}^m|y_{j-1}y_j|\le\norm y_2^2$ in
+\eqref{eq:gram} gives
+\[
+ E\ge(1-\sqrt{x_m/r})(1+\sqrt{rx_m})\norm y_2^2
+       \ge(e/2)\norm y_2^2.
+\]
+The endpoint formulas and \eqref{eq:parts} imply
+$|P(n)P(n+1)|\le10eW\norm y_2^2\le20WE$.
+
+If $r\ge1$, write $D_0=1-x_m$. The cross coefficients are in
+$[0,D_0]$ because
+\[
+ D_0-(\sqrt r-1/\sqrt r)\sqrt{x_m}
+     =(1-\sqrt{rx_m})(1+\sqrt{x_m/r})\ge0.
+\]
+Moreover $e\le1-x_m^2\le2D_0$. Set $y_{-1}=y_{m+1}=0$.
+On each edge, including both boundary edges, one has
+$(u^2+v^2)/2+\min(0,uv)\ge(u+v)^2/4$. Thus
+\begin{align*}
+ E&\ge D_0\left(\sum_{j=0}^m y_j^2+
+                     \sum_{j=1}^m\min(0,y_{j-1}y_j)\right)\\
+  &\ge\frac e8\sum_{j=0}^m(y_j+y_{j+1})^2 .
+\end{align*}
+We discarded the nonnegative left boundary square. Since
+$S_j(c)+S_{j-1}(c)=c_j$ with $S_{-1}=0$, we have
+$\sum c_j y_j=\sum S_j(c)(y_j+y_{j+1})$.
+Applying \eqref{eq:alt} twice gives
+\[
+ |P(n)P(n+1)|\le2\cdot29eW\sum_{j=0}^m(y_j+y_{j+1})^2
+                 \le464WE .
+\]
+This explains why the sign change of the cross term costs only an
+absolute factor.
+
+\subsection{The central strip}
+
+Assume $e\sqrt\lambda<1/2$. Here the independent law suffices once
+$F_m\ge1/192$. Write $x=m/n$, $\Delta=nq-m\ge0$, and let
+$Y\sim\Bin(n,x)$. Its mode is $m$, by the ratio of consecutive
+probabilities. Since $\operatorname{Var}Y\le m$, Chebyshev's
+inequality puts at least $3/4$ of the mass within $2\sqrt m$ of $m$.
+There are at most $4\sqrt m+1$ integers there, so
+$\Pr(Y=m)\ge1/(8\sqrt m)$. For $0\le l\le\sqrt m/2$ integral,
+\[
+ \frac{\Pr(Y=m-l)}{\Pr(Y=m)}
+ =\prod_{i=0}^{l-1}\frac{1-i/m}{1+(i+1)/(n-m)}
+ \ge\prod_{i=0}^{l-1}\left(1-\frac{2(i+1)}m\right)
+ \ge\frac14 .
+\]
+Indeed $n-m\ge m$, and for $l\ge1$ one has $m\ge4$ and
+$l(l+1)/m\le3/4$. Thus the retained interval has mass at least
+$1/64$, including the cases when it contains only the mode.
+
+Changing parameter from $x$ to $q$ at $m-l$ incurs logarithmic loss
+\begin{equation}\label{eq:loss}
+ n\KL{x}{q}+l\log\frac{(n-m)q}{mp}
+ \le\frac{\Delta^2}{npq}+\frac{l\Delta}{mp}.
+\end{equation}
+For the first term apply $\log z\le z-1$ to both logarithms in
+the divergence. For the second use $(n-m)q=mp+\Delta$.
+Solving for $m$ gives
+\[
+ m=\lambda\frac{1-e}{1-eq},\qquad
+ \Delta\le\lambda-m=\frac{\lambda ep}{1-eq}.
+\]
+Since $N/n\le3/2$, $e<1/2$ and $p\le(1-q/2)^2$, we get
+\[
+ \frac{\Delta^2}{npq}
+ \le\frac Nn\,\lambda e^2\frac{p}{(1-eq)^2}\le\frac38,\qquad
+ \frac{l\Delta}{mp}\le\frac{le}{1-e}\le\frac12 .
+\]
+The last step uses $e/(1-e)\le1/\sqrt\lambda$ and $m\le\lambda$.
+The likelihood loss factor is at most $\exp(7/8)<3$. This proves
+$F_m\ge1/192$ and $p^n\ge1/(192W)$.
+
+For completeness, when $p\ge q$ and $m\ge nq$, one can bound
+$F_m$ without any restriction on $e$. If $Nq<1$ then
+$p^n\ge\exp(-2nq)>\exp(-2)$, by integrating $1/(1-u)$ for
+$0\le u\le q\le1/2$. Otherwise $Z=nq-\Bin(n,q)$ has variance
+$\sigma^2=npq\ge1/4$ for $n\ge1$. Expanding the fourth power of
+the centered sum, each individual fourth moment is bounded by its
+variance and the pair terms sum to at most $3\sigma^4$. Thus
+$\E Z^4\le\sigma^2+3\sigma^4\le9\sigma^4$. H\"older's inequality
+gives $\E|Z|\ge\sigma^3/(\E Z^4)^{1/2}\ge\sigma/3$.
+Since $\E Z_+=\E|Z|/2$, Cauchy--Schwarz yields
+$\Pr(Z>0)\ge1/36$. In both cases $F_m\ge1/36$.
+This completes the proof of Lemma~\ref{lem:local}.
+
+\begin{proof}[Proof of \eqref{eq:main}]
+Restore the original parameters. If $m=0$ or $d=0$ the assertion
+follows from \eqref{eq:odd} or independence. Otherwise choose the
+earliest maximizing $J$ and put $s=d+2J$. For $p<q$, either
+$J=0$ or the increment at $J$ is positive and $J<(s-1)p$.
+For $p\ge q$ the lemma applies at every degree. Therefore
+\[
+ M(n,k,p)=p^{k-2J}M(s,2J,p)
+    \ge p^{k-2J}\frac{p^s}{512F_J}=\frac U{512}.
+\]
+The upper bounds are \eqref{eq:cond}.
+\end{proof}
+
+
+\section{Binomial estimates and the phase diagram}\label{sec:orders}
+
+\subsection{The best tail for small success bias}
+
+We record the factorial estimate used below. On $[i,i+1]$ the
+trapezoidal error for $\log x$ is at most $1/i^2$, by the second
+derivative bound. Summing gives
+$\log(t!)=(t+1/2)\log t-t+O(1)$ for $t\ge1$.
+For $Y\sim\Bin(s,p)$ and $0<j<s$, setting $x=j/s$ yields
+\begin{equation}\label{eq:stirling}
+ \Pr(Y=j)\asymp
+ \frac{\exp(-s\KL{x}{p})}{\sqrt{s x(1-x)}} .
+\end{equation}
+In particular the maximum mass is $O(1/\sqrt{spq})$ uniformly.
+Indeed for $spq\le2$ use the bound one. Otherwise a mode is within
+one of $sp$, so both counts there are at least half their means.
+Nonnegativity of the divergence follows by convexity.
+
+Take $p<q$, $a=p/q$, $\beta=1-a$, $\mu=da/\beta$.
+For every $j\ge0$, switching the parameter of the binomial gives
+\begin{equation}\label{eq:tilt}
+ F_j=a^d\sum_{l=0}^j a^{2l}\Pr\{\Bin(d+2j,p)=j-l\}.
+\end{equation}
+We claim that the unrestricted maximum satisfies
+\begin{equation}\label{eq:best}
+ \max_{j\ge0}F_j\asymp\frac{a^d}{1+\sqrt{da\beta}},
+\end{equation}
+and that the lower estimate holds already at $j=\lfloor\mu\rfloor$.
+
+For the upper bound, \eqref{eq:tilt} gives $F_j\le a^d$, enough
+when $da<2$. For $da\ge2$ take $J=J_0$. Since
+$J\ge\mu-1/\beta\ge\mu/2$ and $J\le\mu$,
+$s=d+2J$ satisfies $sp\ge J$ and $spq\ge J/2$. The maximum
+mass bound and the sum of a geometric series give
+\[
+ F_J\ll\frac{a^d}{(1-a^2)\sqrt J}\ll\frac{a^d}{\sqrt{da\beta}}.
+\]
+Combining with $F_J\le a^d$ proves the upper estimate.
+
+For the reverse bound take $j=\lfloor\mu\rfloor$, $s=d+2j$ and
+$Y\sim\Bin(s,p)$. We have $sp-j=(q-p)(\mu-j)$, hence
+$j<(s+1)p<j+1$ and $j$ is a mode. Since $\operatorname{Var}Y\le
+j+1$, the Chebyshev argument of Section~\ref{sec:finite} gives
+$\Pr(Y=j)\ge1/(8\sqrt{j+1})$. For $j>0$ and $0\le l\le\sqrt j/2$,
+\[
+ \frac{\Pr(Y=j-l)}{\Pr(Y=j)}
+ =\prod_{i=0}^{l-1}\frac{(j-i)q}{(s-j+i+1)p}
+ \ge\prod_{i=0}^{l-1}\left(1-\frac{2(i+1)}j\right)\ge\frac14.
+\]
+The denominator of each factor is at least $jq$ and exceeds the
+numerator by $sp-j+i+p\le q+i\le2q(i+1)$. The product bound is
+as before. Retain only $l\le1/(4\beta)$ as well, so
+$a^{2l}\ge1-2l\beta\ge1/2$. Including zero gives at least
+$\min(\sqrt{j+1},1/\beta)/4$ terms, also for $j=0$.
+Therefore
+\[
+ F_j\ge\frac{a^d}{256\max(1,\beta\sqrt{j+1})}
+     \ge\frac{a^d}{256(1+\sqrt{da\beta})}.
+\]
+This includes $d=0$, where the maximum is exactly one.
+
+\begin{proof}[Completion of Theorem~\ref{thm:finite}]
+When $m\le L\min(p,q)$, apply Lemma~\ref{lem:local} directly at
+$L$ and use \eqref{eq:odd}. If $p\ge q$ and $m\ge Lq$, the
+central probability bound above and independence give
+$p^n\le M\le36p^n$, with $L=0$ immediate. For $p<q$,
+$m\ge Lp$ is equivalent to $m\ge\mu$, so \eqref{eq:best} holds
+for the capped maximum. Apply \eqref{eq:main}. At every smaller
+cap the maximum is no larger, so the same lower estimate for $M$
+remains valid.
+\end{proof}
+
+\subsection{Rates and the width of the loss}
+
+For $x=m/L\le q$, $L>0$, the largest summand of $F_m$ is the
+last one. Its logarithm is $-L\KL{x}{q}+O(\log(L+1))$ because
+the mass at $m$ under parameter $x$ is between $1/(L+1)$ and
+one. The likelihood ratio gives the exponential factor exactly,
+including $x=0$. Summing costs at most a further factor $L+1$.
+In the first range of \eqref{eq:orders} we obtain
+\[
+ -\log p-\KL{t}{q}=h(t)+t\log(q/p).
+\]
+The last two ranges give the other lines of \eqref{eq:rate}
+since $d/n\to1-2t$ and $\log(1+\sqrt d)=o(n)$.
+At $t=p<q$ use $\KL{p}{q}=(q-p)\log(q/p)$, and at $t=q$
+use $\KL{q}{q}=0$. Thus sequences crossing a boundary infinitely
+often have the same limit. This proves \eqref{eq:rate} on the
+closed interval, including the endpoints.
+
+For $p<q$ and any $s=d+2j>0$, the downward ratios in
+\eqref{eq:tilt}, including the weights, are at most
+$a^2 jq/((s-j+1)p)\le a$. Consequently
+\begin{equation}\label{eq:geometric}
+ a^d\Pr\{\Bin(s,p)=j\}\le F_j\le
+ \frac{a^d}{1-a}\Pr\{\Bin(s,p)=j\}.
+\end{equation}
+Taking $s=L$, $j=m\ge Lp$, we have $x\in[p,1/2]$.
+Equations \eqref{eq:stirling} and \eqref{eq:geometric} give
+$F_m\asymp_p a^d L^{-1/2}\exp(-L\KL{x}{p})$.
+Multiplying by $M/p^n$ from \eqref{eq:orders} proves
+\eqref{eq:window}.
+
+For fixed $p<q$, $\KL{x}{p}\asymp_p(x-p)^2$ on $[p,1/2]$ by its
+second derivative $1/(x(1-x))$. On the upper side within
+$O(\sqrt L)$ of $Lp$ one has $d/L\to q-p>0$.
+As $2(m-Lp)=k-2np-b(1-2p)$, the ratio $M/B$ stays bounded
+away from zero exactly when $(k-2pn)_+=O(\sqrt n)$, and tends to
+zero exactly when $(k-2pn)/\sqrt n\to+\infty$. Necessity follows
+by taking subsequences violating the respective condition. For
+$p\ge q$ Lemma~\ref{lem:local} gives an absolute lower bound on
+$M/B$ throughout.
+
+\begin{example}[Exponential loss]\label{ex:loss}
+If $p=1/4$ and $k/n\to3/4$, then
+\[
+ \lim\frac1n\log(B/M)=\KL{3/8}{1/4}
+   =\frac18\log\left((3/2)^3(5/6)^5\right)>0.
+\]
+The square estimate therefore gives the wrong exponential rate.
+The finite example $n=96$, $k=72$ already has $B/U>50$.
+\end{example}
+
+\section{Omitted sites and the stabilization horizon}\label{sec:omitted}
+
+\subsection{The complementary formula and reflection}
+
+In failure coordinates the target is zero. For a vertex with $k$
+zeros let $T=(t_1,\ldots,t_d)$ be the positive grid sites where
+the vertex does not vanish. The admissible tuples are exactly
+\begin{equation}\label{eq:parity}
+ 1\le t_1<\cdots<t_d\le n,\qquad t_i\equiv i\pmod 2 .
+\end{equation}
+Indeed the sign at $t_i$ is $(-1)^{t_i-i}$. This parity and the
+associated alternating interpolation are used in \cite[Section 3]{Osm}.
+With $Z=\{1,\ldots,n\}\setminus T$, the dual polynomial is
+$\prod_{z\in Z}(1-x/z)$. At $t_i$, the product of absolute
+differences from all other positive grid sites is
+$(t_i-1)!(n-t_i)!$. Cancelling the omitted factors gives
+\[
+ \binom n{t_i}\prod_{z\in Z}(1-t_i/z)
+       =\prod_{j\ne i}\frac{t_j}{|t_i-t_j|}.
+\]
+Lemma~\ref{lem:vertex} therefore yields the exact formula
+\begin{equation}\label{eq:cost}
+ R_n(d,p)=1+\min_T\sum_{i=1}^d b_i(T),\qquad
+ b_i(T)=(q/p)^{t_i}\prod_{j\ne i}\frac{t_j}{|t_i-t_j|}.
+\end{equation}
+The empty tuple has sum zero. The feasible sets are nested in $n$.
+For odd $k$ the last site is at most $n-1$ and the same tuples
+describe the even problem on $L$ trials. An omitted site refers
+to a dual vertex. Some zeros of that vertex may also carry zero
+primal mass.
+
+\begin{lemma}[Reflection, Hermann]\label{lem:reflect}
+For even $k$, optimal tuples for $p$ correspond bijectively to those
+for $q$ by reversing the order and mapping $t$ to $n+1-t$.
+\end{lemma}
+\begin{proof}
+We give the weight argument of \cite[Theorem 1, Lemma 2 and
+Corollary 3]{Hermann} in these coordinates. Degree zero is immediate.
+Let $Z'$ be the $k$ paired success zeros in $\{0,\ldots,n-1\}$.
+Multiplying the interpolatory weights on $Z'\cup\{n\}$ by
+$(n-x)/(nq)$ gives the unique weights on $Z'$ representing
+$\Bin(n-1,p)$ through degree $k-1$. Conversely divide by the same
+factor on $Z'$ and add the remaining signed mass at $n$.
+The resulting weights integrate every polynomial $G$ of degree at
+most $k$ by writing $G(x)=G(n)+(n-x)H(x)$. The weight at $n$
+is positive since it equals the expectation of the feasible vertex.
+Thus nonnegativity of the tilted weights is equivalent to optimality,
+by Lemma~\ref{lem:vertex} and equality in the dual bound.
+Reflection $x\mapsto n-1-x$ preserves the paired pattern and exchanges
+the two tilted binomial laws. On the omitted failure sites this gives
+the claimed map.
+\end{proof}
+
+\subsection{The last site of an optimal tuple}\label{sec:horizon}
+
+Let $p<q$ and $d\ge1$. If an optimal tuple has last site
+$s=t_d=d+2j$, its cost still attains the minimum at length $s$,
+by nesting. Its success vertex there is positive at zero. Thus
+Lemma~\ref{lem:step} (or $j=0$) gives
+\begin{equation}\label{eq:nooutlier}
+ j\le(s-1)p,\qquad (q-p)s\le d-2p,\qquad s<d/(q-p).
+\end{equation}
+This holds on every grid, even if several cost minimizers coexist.
+The stabilized value of $R_n$ is the minimum in \eqref{eq:cost}
+over all positive tuples without an upper cap. Indeed the minimum
+is attained at a finite length by Section~\ref{sec:exact}, and every
+competitor fits on some finite grid. Call the minimizers on this
+unbounded grid infinite-grid minimizers. Then $N_d(p)$ is their
+least last site.
+
+\begin{proof}[Completion of Theorem~\ref{thm:reduce}]
+For any infinite-grid minimizer with last site $s=d+2j$,
+\eqref{eq:orders} at any sufficiently large cap gives
+$R_s\ll_p a^{-d}\sqrt d$ with $a=p/q$. By \eqref{eq:nooutlier},
+$j\le sp$ and Lemma~\ref{lem:local} gives
+$R_s\ge 1/(512F_j)$. Hence \eqref{eq:geometric} implies
+\[
+ \Pr\{\Bin(s,p)=j\}\gg_p d^{-1/2}.
+\]
+Put $y=j/s$. The point mass is at most $\exp(-s\KL{y}{p})$
+by changing parameter from $y$. Since $s\ge d$, this first forces
+$y\to p$ as $d\to\infty$. Now \eqref{eq:stirling} improves the
+upper bound by a factor $O_p(s^{-1/2})$, so $s\KL{y}{p}=O_p(1)$.
+The second derivative bound gives $\KL{y}{p}\ge2(y-p)^2$.
+Using $2s(y-p)=(q-p)s-d$ and \eqref{eq:nooutlier} proves
+$s\ge d/(q-p)-O_p(\sqrt d)$ uniformly over these minimizers.
+Taking the least $s$ proves \eqref{eq:horizon}.
+\end{proof}
+
+\subsection{A comparison with Wiener interpolation}\label{sec:wiener}
+
+There is a second derivation of one fixed-bias subcase.
+For $a=p/q<1$ and an optimal tuple $T$, let $L_i$ be its
+cardinal polynomials and form
+\[
+ h(z)=a^d\left(1-\sum_i L_i(0)(z/a)^{t_i}\right).
+\]
+For $d\ge1$, interpolation of $1,x,\ldots,x^{d-1}$ shows that
+$(z\,\mathrm d/\mathrm dz)^j h(a)=0$ for $0\le j<d$.
+Thus $h(0)=a^d$, the zero at $a$ has multiplicity at least $d$,
+and the sum of the absolute nonconstant coefficients is exactly
+$a^d(R_n-1)$. The fixed repeated-point lower bound of Szehr and
+Zarouf \cite[Section 3, Lemma 1 and Proposition 2]{SZ} therefore
+implies $R_n-1\gg_a a^{-d}\sqrt d$. See also the multiplicity
+convention and the Wiener formulation in Houache, Szehr and
+Zarouf \cite[Section 2 and Proposition 2.1]{HSZ}. Their Theorem 1.1
+concerns the supremum over spectra. The cap, parity and prescribed
+repeated point in the present problem are additional constraints.
+No harmonic-analysis estimate enters the proof of
+Theorem~\ref{thm:finite}.
+
+
+\section{Limiting geometry of the dual vertices}\label{sec:geometry}
+
+We now prove the zero-law assertion of Theorem~\ref{thm:asym}.
+The Krawtchouk equilibrium law is classical
+\cite{DS}, as is the arcsine mixture for varying recurrence
+coefficients \cite{KVA}. The second mixture below is the Meixner
+law with geometric parameter $a^2$, as seen by substituting
+$c=a^2$ in \cite[(5.1)--(5.2)]{WW}. We derive both formulas here.
+The task for the discrete problem is to identify limits of actual
+minimizers of \eqref{eq:cost}.
+
+Use even $k$, replacing $n$ by $L$ via \eqref{eq:odd} if necessary.
+For $0<a<1$ let
+\begin{equation}\label{eq:meix}
+ \nu_a=\Law\bigl(U_0(A+D\cos\Theta)\bigr),\quad
+ A=\frac{1+a^2}{1-a^2},\quad D=\frac{2a}{1-a^2},
+\end{equation}
+where $U_0$ is uniform on $[0,1]$ independently of $\Theta$ in
+\eqref{eq:lambda}. Write $\ell=A-D=(1-a)/(1+a)$ and
+$R=A+D=1/\ell$. Denote Lebesgue measure on $[0,1]$ by $\omega$.
+
+\begin{proposition}\label{prop:lattice}
+Let $m/n\to t\in[0,1/2]$, $p$ fixed and $\delta=1-2t$.
+The square zero measure converges to $2\Lambda_t$. For any sequence
+of minimizing tuples, the omitted measure
+$\eta_n=n^{-1}\sum_i\delta_{t_i/n}$ has the following weak limit
+$\eta$.
+\begin{enumerate}
+\item If $t\le\min(p,q)$ then $\eta=\omega-2\Lambda_t$.
+\item If $p<q$ and $t\ge p$, then
+$\eta=\delta\,\Law(\delta Y)$ for $Y\sim\nu_{p/q}$.
+\item If $p>q$ and $t\ge q$, then
+$\eta=\delta\,\Law(1-\delta Y)$ for $Y\sim\nu_{q/p}$.
+\end{enumerate}
+The discrete zero limit is $\omega-\eta$. The formulas agree
+at the common boundaries.
+\end{proposition}
+
+\subsection{The square and the density constraint}
+
+In failure coordinates $y$, the normalized square root in
+\eqref{eq:square} minimizes the squared norm among polynomials
+taking value one at zero. Orthogonality to $y$ times each polynomial
+of degree below $m$ follows by varying the minimizer. Since
+\[
+ y\Pr\{\Bin(n,q)=y\}=nq\Pr\{\Bin(n-1,q)=y-1\},
+\]
+the root polynomial is proportional to the degree-$m$ orthogonal
+polynomial for $1+\Bin(n-1,q)$, for $m\ge1$. Its zeros are
+the eigenvalues of the compression to degrees below $m$.
+After division by $n$, the diagonal at $j$ is $A_{j/n}+O(1/n)$
+and the entry on $(j-1,j)$ is $D_{j/n}/2$.
+
+For a fixed power $h$, the diagonal entry of the matrix power is a
+sum over closed walks of $h$ steps of length at most one. In the
+trace divided by $n$, the $O(h)$ indices near either end contribute
+$o(1)$ since the entries are bounded. Elsewhere the coefficients
+within $h$ steps of $j$ can be replaced by their values at $s=j/n$
+with uniform $o(1)$ error, by continuity. The sum of products
+becomes the constant coefficient of
+$(A_s+(D_s/2)(z+z^{-1}))^h$, the $h$th moment of
+$\sigma_s=\Law(A_s+D_s\cos\Theta)$. The Riemann sum tends to the
+moment of $\Lambda_t$. All measures have compact support and
+bounded mass, so moment convergence implies weak convergence
+by uniform polynomial approximation. Counting both copies
+gives $2\Lambda_t$. This argument also covers $t=0$ by total mass.
+
+For $0<x<1$, write
+\[
+ u_\pm=A_x\pm D_x=(\sqrt{q(1-x)}\pm\sqrt{px})^2 .
+\]
+Expanding shows
+$D_s^2-(x-A_s)^2=(u_+-s)(s-u_-)$. Substitution in the arcsine
+density gives
+\begin{equation}\label{eq:density}
+ \frac{\mathrm d\Lambda_t}{\mathrm dx}(x)=
+ \frac1\pi\int_{[0,t]\cap(u_-,u_+)}
+     \frac{\dd s}{\sqrt{(u_+-s)(s-u_-)}} .
+\end{equation}
+For $t\le\min(p,q)$ we have $t\le A_x$, the midpoint of the
+integration band. The density is then at most $1/2$, and vanishes
+outside $[A_t-D_t,A_t+D_t]$ by the same factorization. If
+$t>\min(p,q)$ there is an open interval where $t>A_x$, near one
+when $p<q$ and near zero when $p>q$. There the density exceeds
+$1/2$. Any weak limit of distinct scaled lattice zeros has density
+at most one, since an interval of length $v$ holds at most $nv+1$
+sites. This already proves the necessity of the threshold.
+
+\subsection{Two facts about logarithmic potentials}
+
+For a compactly supported bounded density $\eta$ on the nonnegative
+axis put
+\[
+ V_\eta(z)=\int\bigl(\log|z-y|-\log y\bigr)\dd\eta(y),
+ \qquad z\in\mathbb C.
+\]
+Local integrability of the logarithm with a uniform density bound
+makes this continuous, with $V_\eta(0)=0$.
+
+\begin{lemma}[A moving node]\label{lem:log}
+Let $h\to\infty$ and suppose the measures
+$h^{-1}\sum_{t\in T}\delta_{t/h}$ stay in a fixed compact interval
+and converge weakly to $\eta$. Then $\eta$ has density at most one.
+For any choice of a single node $t_i/h\to x$,
+\begin{equation}\label{eq:log}
+ \frac1h\log b_i(T)\longrightarrow c x-V_\eta(x),
+ \qquad c=\log(q/p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The spacing bound above applies at scale $h$. In the logarithm of
+the product in \eqref{eq:cost} both $\log(t_j/h)$ and
+$\log|t_i/h-t_j/h|$ omit $j=i$. Replace distances smaller than
+$\epsilon$ by $\epsilon$. Uniform continuity and weak convergence
+give the truncated integral, since deleting one bounded term costs
+$o(1)$. For either singularity the omitted absolute logarithms
+are bounded, for $0<\epsilon<1$, by
+\[
+ \frac2h\sum_{j=1}^{\lfloor\epsilon h\rfloor}|\log(j/h)|
+ \le 2\epsilon(1+|\log\epsilon|).
+\]
+The density bound gives the same estimate for the limiting integral.
+Letting $\epsilon\downarrow0$ proves \eqref{eq:log}, including for
+an isolated node outside the support of the limiting measure.
+\end{proof}
+
+We use the elementary circle mean of $\log|z-\ee^{i\theta}|$,
+which equals $\log\max(1,|z|)$. For $|z|<1$ integrate the logarithmic
+power series, and for $|z|>1$ factor out $z$. At the boundary
+rotation reduces to $z=1$, where passage to the limit follows by
+domination by a constant plus $|\log|\theta||$ for
+$-\pi\le\theta\le\pi$. Indeed for $1/2\le r\le1$ the squared
+distance is $(1-r)^2+2r(1-\cos\theta)$.
+In particular for $D>0$,
+\begin{equation}\label{eq:circle}
+ \E\log|x-A-D\cos\Theta|=\log(D/2)+
+ \begin{cases}
+ 0,& |x-A|\le D,\\
+ \arcosh(|x-A|/D),&|x-A|>D .
+ \end{cases}
+\end{equation}
+This follows by factoring the quadratic in $\ee^{i\Theta}$
+whose roots have product one and sum $2(x-A)/D$.
+
+\begin{lemma}[Comparison at zero]\label{lem:compare}
+Suppose $\eta,\nu$ are compactly supported bounded densities of
+equal mass on $[0,\infty)$, with $\eta\le1$ and $\nu=1$ almost
+everywhere on some $(0,\epsilon)$. If $V_\eta\ge V_\nu$ on
+$K=\supp(\eta-\nu)_+$, then $\eta=\nu$.
+\end{lemma}
+\begin{proof}
+If $K$ is empty, equality of masses suffices. Otherwise
+$W=V_\eta-V_\nu$ extends harmonically across infinity because the
+$\log|z|$ terms cancel and the remaining logarithms have convergent
+expansions in $1/z$. Outside $K$, $W$ is superharmonic. In fact the
+positive part has harmonic potential there and the negative part
+is subtracted. The circle mean formula gives the mean inequality
+directly on every disk disjoint from $K$. The complement of the
+compact real set $K$ on the sphere is connected. A negative minimum
+would occur in that complement and force constancy there by the
+mean inequality, contrary to the boundary values. Hence $W\ge0$.
+Now $0\notin K$ and $W(0)=0$. The same minimum principle implies
+$W=0$ on the complement and by continuity everywhere. Expanding
+at large positive real $z$ gives all positive moments of $\eta-\nu$
+equal to zero. The masses agree, so polynomial approximation on a
+compact interval proves equality of the measures.
+\end{proof}
+
+\subsection{Below saturation}
+
+Assume first $0<t<\min(p,q)$ or $0<t=p<q$. Every weak
+subsequential limit $\eta$ of $\eta_n$ has mass $1-2t$ and
+density at most one. Subsequences exist by compactness on $[0,1]$.
+For $c=\log(q/p)$, equations \eqref{eq:rate}, \eqref{eq:cost}
+and \eqref{eq:log} show that
+\begin{equation}\label{eq:constraint}
+ V_\eta(x)\ge cx-\KL{t}{q}\quad (x\in\supp\eta).
+\end{equation}
+Indeed $b_i\le R_n$, $n^{-1}\log R_n\to\KL{t}{q}$, and each
+point of the support is a limit of nodes by positive mass in
+every neighborhood.
+
+Put $\nu=\omega-2\Lambda_t$. By \eqref{eq:density} it has the
+right mass, is nonnegative, and has density one outside
+$[A_t-D_t,A_t+D_t]$ in $[0,1]$. This band avoids zero because
+$A_t^2-D_t^2=(q-t)^2>0$. We show that
+\begin{equation}\label{eq:band}
+ V_\nu(x)=cx-\KL{t}{q}\qquad(A_t-D_t\le x\le A_t+D_t).
+\end{equation}
+
+For $s>0$ the log potential in \eqref{eq:circle} with parameters
+$A_s,D_s$ is locally absolutely continuous in $x$. Its derivative
+vanishes in the band and is
+$\sgn(x-A_s)/\sqrt{(x-A_s)^2-D_s^2}$ outside. For $x$ interior
+to the $t$-band, the nonzero terms for $0<s<t$ occur at $s<u_-$,
+where the sign is $\sgn(x-q)$ by continuity from $s=0$.
+Their integrated absolute value is
+\[
+ \int_0^{u_-}\frac{\dd s}{\sqrt{(u_--s)(u_+-s)}}
+   =\log\frac{\sqrt{u_+}+\sqrt{u_-}}{\sqrt{u_+}-\sqrt{u_-}} .
+\]
+For example, substitute $w=\sqrt{(u_--s)/(u_+-s)}$. This
+expression is locally integrable in $x$, justifying integration
+of the derivatives by Fubini. Restoring the sign yields
+$\tfrac12\log(px/(q(1-x)))$. Since
+$V_\omega(x)=x\log x+(1-x)\log(1-x)$ on $[0,1]$,
+the derivative of $V_\nu$ in the band is $c$.
+
+The point $q$ lies in every $s$-band for $0<s<t$, since
+$u_-(q)=0$ and $u_+(q)=4pq\ge t$. Equation \eqref{eq:circle}
+gives the respective means of $\log|q-y|$ and $\log y$ under
+$\sigma_s$ as $\log(D_s/2)$ and $\log(q(1-s))$, the latter
+using $\sqrt{A_s^2-D_s^2}=q-s$. Thus
+\[
+ V_\nu(q)-cq=\log p-\int_0^t\log\frac{ps}{q(1-s)}\dd s
+            =-\KL{t}{q}.
+\]
+Continuity proves \eqref{eq:band} through the band edges.
+The positive part of $\eta-\nu$ is supported in the band and on
+$\supp\eta$. Lemma~\ref{lem:compare} applies by
+\eqref{eq:constraint}--\eqref{eq:band}, giving $\eta=\nu$.
+
+At $t=q<p$ first use Lemma~\ref{lem:reflect}. The scaled reflection
+tends uniformly to $x\mapsto1-x$, which also interchanges $p,q$
+in \eqref{eq:lambda}. At $t=0$ the zero measures have limiting
+mass zero. At $t=p=q=1/2$, \eqref{eq:density} gives density
+$1/2$ on $(0,1)$ and the omitted mass tends to zero. This proves
+the first part of Proposition~\ref{prop:lattice}.
+
+
+\subsection{The saturated regime on the deficit scale}
+
+For $p<q$ take $a=p/q$, $c=\log(1/a)$, so $\ell=q-p$ and
+$R=1/(q-p)$ in \eqref{eq:meix}. We prove the following stronger
+convergence on the scale of the number of omitted sites.
+\begin{proposition}\label{prop:deficit}
+If $d\to\infty$ and $\liminf n/d\ge R$, every sequence of optimal
+tuples satisfies
+\[
+ \frac1d\sum_i\delta_{t_i/d}\ \Longrightarrow\ \nu_a,\qquad
+ t_d/d\longrightarrow R .
+\]
+\end{proposition}
+\begin{proof}
+All scaled nodes lie in $[0,R]$ by \eqref{eq:nooutlier}. Also
+$\limsup d^{-1}\log R_n(d,p)\le c$. To see this, by monotonicity
+compare at $n'=\min(n,\lfloor Rd\rfloor)$. Then $n'/d\to R$,
+so \eqref{eq:rate} at $k'/n'\to2p$ gives the bound, since
+$R\KL{p}{q}=c$. Lemma~\ref{lem:log} at $h=d$ implies that any
+weak limit $\eta$ satisfies
+\begin{equation}\label{eq:outerconstraint}
+ V_\eta(x)\ge cx-c\qquad (x\in\supp\eta).
+\end{equation}
+
+Write $X=A+D\cos\Theta$ as in \eqref{eq:meix}. Conditioning on
+$X$ shows that $\nu_a$ has density $\E[\ind_{\{x<X\}}/X]$
+for $x>0$. It is positive up to $R$ and equals one for $x<\ell$,
+since $\E(1/X)=1/\sqrt{A^2-D^2}=1$ by the substitution
+$\tan(\Theta/2)$. For $x>0$, equation \eqref{eq:circle} gives
+\begin{equation}\label{eq:H}
+ H(x)=\E\log|1-x/X|=-c+
+ \begin{cases}
+ 0,&\ell\le x\le R,\\
+ \arcosh(|x-A|/D),& x\notin[\ell,R].
+ \end{cases}
+\end{equation}
+Here $\arcosh(A/D)=c$. Conditioning instead on $U_0$ and
+substituting $v=x/U_0$ gives
+\[
+ V_{\nu_a}(x)=x\int_x^\infty H(v)\frac{\dd v}{v^2}.
+\]
+By integration by parts and $w=1/v$, using $\ell R=1$,
+\begin{align*}
+ \int_R^\infty\frac{H(v)+c}{v^2}\dd v
+ &=\int_R^\infty\frac{\dd v}{v\sqrt{(v-\ell)(v-R)}}\\
+ &=\int_0^\ell\frac{\dd w}{\sqrt{(\ell-w)(R-w)}}
+   =\log\frac{\sqrt R+\sqrt\ell}{\sqrt R-\sqrt\ell}=c .
+\end{align*}
+It follows that
+\begin{equation}\label{eq:outerpotential}
+ V_{\nu_a}(x)
+ \begin{cases}
+ >cx-c,&0\le x<\ell,\\
+ =cx-c,&\ell\le x\le R,\\
+ <cx-c,&x>R.
+ \end{cases}
+\end{equation}
+Indeed above $R$ part of the positive integral is lost, and below
+$\ell$ a positive part is added, with $V_{\nu_a}(0)=0$ directly.
+The positive part of $\eta-\nu_a$ is supported on
+$[\ell,R]\cap\supp\eta$. By \eqref{eq:outerconstraint},
+\eqref{eq:outerpotential} and Lemma~\ref{lem:compare},
+$\eta=\nu_a$. This identifies every subsequential limit.
+Positive mass arbitrarily near $R$ forces the largest scaled
+node to tend to $R$, since \eqref{eq:nooutlier} excludes any
+node above $R$.
+\end{proof}
+
+For $t\ge p$ and $p<q$ with $\delta>0$, we have
+$n/d\to1/\delta\ge1/(q-p)$. Rescaling Proposition~\ref{prop:deficit}
+gives $\delta\,\Law(\delta Y)$ on the original scale.
+For $p>q$ use reflection, and for $\delta=0$ use the vanishing
+mass. The full grid $\{1,\ldots,n\}$ after scaling converges to
+$\omega$. Subtraction proves Proposition~\ref{prop:lattice}
+and the claimed dichotomy. In particular at $t=p<q$ the two
+expressions for the omitted law agree by uniqueness of the limit.
+In odd degree the single extra zero has mass $O(1/n)$, so the
+same conclusion holds on restoring the original grid.
+
+\section{The excess above independence}\label{sec:excess}
+
+The flat portion of the rate at $p>q$ hides a smaller quantity.
+Assume $d\ge1$, $d/n\to\delta\in[0,\kappa]$ and $\kappa=p-q$.
+By \eqref{eq:odd} we can work on the even grid, since the
+normalized excess is unchanged and $L/n\to1$. Now set $a=q/p$,
+$c=\log(p/q)$, $\ell=\kappa$ and $R=1/\kappa$. The parameters
+$A,D$ in \eqref{eq:meix} then equal those of Theorem~\ref{thm:asym}.
+
+First suppose $\delta>0$. By reflection the numbers
+$(n+1-t_i)/d$ have empirical probability measure tending to $\nu_a$
+and each lies in $[0,R]$ by \eqref{eq:nooutlier}. In the original
+coordinates $\eta=\delta\,\Law(1-\delta Y)$, $Y\sim\nu_a$,
+and substitution gives
+\[
+ V_\eta(1-\delta y)
+   =\delta\bigl(V_{\nu_a}(y)-V_{\nu_a}(1/\delta)\bigr).
+\]
+This remains valid at $\delta=\kappa$ by integrability of the
+endpoint logarithm. For any reflected node converging to $y$ on
+the deficit scale, \eqref{eq:log} with log bias $-c$ gives
+\[
+ \frac1n\log b_i(T)\longrightarrow
+ -c+\delta V_{\nu_a}(1/\delta)+\delta(cy-V_{\nu_a}(y)).
+\]
+The last parenthesis has maximum $c$ on $[0,R]$ by
+\eqref{eq:outerpotential}. The maximum is attained on the band
+$[\ell,R]$ of positive limiting mass. Compactness along maximizing
+nodes gives the upper estimate, and choosing nodes tending to an
+interior band point gives equality. Since the logarithm of the sum
+in \eqref{eq:cost} differs from the largest logarithm by at most
+$\log d$, the negative rate of $R_n-1$ is
+\begin{equation}\label{eq:rateV}
+ I_p(\delta)=(1-\delta)c-\delta V_{\nu_a}(1/\delta).
+\end{equation}
+This expression vanishes at $\kappa$. Differentiating the integral
+for $V_{\nu_a}$ gives $V_{\nu_a}(x)-xV_{\nu_a}'(x)=H(x)$.
+Hence $I_p'(\delta)=-c-H(1/\delta)$ for $0<\delta<\kappa$.
+Integration using \eqref{eq:H} proves \eqref{eq:excess} there and
+at $\kappa$. Since $V_{\nu_a}(x)=\log x+O(1)$ at infinity, the
+continuous extension has value $c$ at zero. The integral there
+converges because its integrand is $O(1+|\log u|)$.
+
+For $d=o(n)$ with $d\ge1$ a separate argument is needed.
+Reflection and \eqref{eq:nooutlier} put every original node at
+$n-O_p(d)$, eventually at least $n/2$. Then each product in
+\eqref{eq:cost} is at least one, and
+\[
+ \prod_{j\ne i}\frac{t_j}{|t_i-t_j|}
+ \le\frac{n^{d-1}}{(i-1)!(d-i)!}
+ \le\frac{(2n)^{d-1}}{(d-1)!}=\exp(o(n))
+\]
+uniformly in $i$, by the factorial bounds and
+$d\log(n/d)=o(n)$. The exponential weights thus give rate $c$,
+also for bounded positive $d$. When $k=n$ the excess is exactly
+zero, explaining the exclusion of that case.
+
+Finally, as $u\uparrow\kappa$,
+$1/u-1/\kappa\sim(\kappa-u)/\kappa^2$ and
+$\arcosh(1+v)\sim\sqrt{2v}$ as $v\downarrow0$. Since
+$A+D=1/\kappa$, integration gives \eqref{eq:onset}. This is an
+expansion of the limiting rate function. A finite-size limit with
+$\delta$ moving toward $\kappa$ would require a uniform remainder.
+
+
+\section{Small degrees and integer rounding}\label{sec:small}
+
+For this section let $X\sim\Bin(n,p)$, $V=npq$ and
+$u=\sqrt{m/V}$. Work on the space of real polynomials of degree
+at most $m$ with its binomial $L^2$ norm. We take $m\ge1$ and
+$u\to0$. Then $m/n=pq\,u^2\le u^2/4$ and eventually $m+1\le n$.
+The case $m=0$ of \eqref{eq:small} is exact.
+
+\subsection{Centering and the norm gap}
+
+We use the shift and centering method of Osmonaj
+\cite[Lemma 6.1]{Osm}, with a forward translation. Let
+$\Delta P(x)=P(x+1)-P(x)$ and $T K_j^n=K_{j-1}^n$ with
+$K_{-1}^n=0$. In the orthonormal basis the nonzero entries and
+the norm are
+\[
+ T_{j-1,j}=\sqrt{\frac j{(n+1-j)pq}},\qquad
+ \tau=\norm T=\sqrt{\frac m{(n+1-m)pq}}.
+\]
+Translation multiplies the generating function by $(1+qz)/(1-pz)$.
+Thus $\Delta=T(I-pT)^{-1}$ by a finite nilpotent series, whence
+\begin{equation}\label{eq:shift}
+ \tau=O(u),\qquad
+ \norm\Delta\le\frac{\tau}{1-p\tau}=O(u),\qquad
+ \norm{\Delta-T}=O(u^2).
+\end{equation}
+In particular $\E[P(X)P(X+1)]\ge(1-\norm\Delta)\norm P^2>0$
+for nonzero $P$ once $u$ is sufficiently small. This establishes
+positivity for all denominators in \eqref{eq:perturb}.
+
+Take an optimal even vertex before normalization,
+$f(x)=P(x)P(x+1)$, and put $J=(P+P(\cdot+1))/2$.
+Then $J(n)^2\ge f(n)>0$ and
+$\norm J^2=\E f(X)+\norm{\Delta P}^2/4$. Thus
+\[
+ B\le\norm{J/J(n)}^2
+ \le M\left(1+\frac{\norm\Delta^2}{4(1-\norm\Delta)}\right).
+\]
+This proves \eqref{eq:small} in even degree. For odd degree apply
+it at $L$ using \eqref{eq:odd}. There is also a quantitative
+statement for the even dual optimizers. Let $J_*$ be the normalized
+square root from \eqref{eq:square}. The difference
+$J/J(n)-J_*$ vanishes at $n$, so it is orthogonal to $J_*$ by
+the evaluation formula. Pythagoras and $M\le B$ give
+\begin{equation}\label{eq:closeness}
+ \norm{J/J(n)-J_*}^2=O(m/V)B .
+\end{equation}
+
+\subsection{The leading cost of a one-sided change}
+
+The pair product of \cite[(4.1)]{PYY} corresponds to
+$P(x)=\prod_i(x-a_i-1)$ and the perturbed square is $P(x+1)^2$.
+Here $a_i=n-1$ is permitted, unlike a normalized endpoint vertex.
+For every unit polynomial of degree at most $m$, \eqref{eq:shift}
+gives the uniform expansion
+\begin{align}
+ \frac{\E P(X+1)^2}{\E[P(X)P(X+1)]}
+ &=1+\frac{\langle P,\Delta P\rangle+\norm{\Delta P}^2}
+              {1+\langle P,\Delta P\rangle}\notag\\
+ &=1+\langle P,TP\rangle+O(u^2).\label{eq:rayexp}
+\end{align}
+Scalar normalization leaves this ratio unchanged. Let $A$ be the
+compression of multiplication by $x-np$ to degrees through $m$,
+and let $\mathcal H_{m+1}$ have zero diagonal and off-diagonal
+$\sqrt j$ on edge $(j-1,j)$. The recurrence in
+Section~\ref{sec:moment} gives
+\begin{equation}\label{eq:operator}
+ \norm{T+T^*-A/V}=O(u^2),\qquad
+ \norm{A/V-\mathcal H_{m+1}/\sqrt V}=O(u^2).
+\end{equation}
+Indeed the diagonal of $A$ is $j(q-p)$ and its off-diagonal
+entries are $\sqrt{j(n+1-j)pq}$. After division by $V$ the latter
+equal $\sqrt{j/V}\sqrt{1-(j-1)/n}$, whereas the entries of $T$
+use the reciprocal square root. Each off-diagonal discrepancy
+is $O((m/n)u)$, and the diagonal is bounded by $m/V$.
+The norm of each symmetric difference is bounded by the maximum
+absolute row sum.
+
+Expansion of the successive characteristic determinants gives
+$H_0=1$, $H_1=x$ and $H_{j+1}=xH_j-jH_{j-1}$. This is the
+monic probabilists' Hermite recurrence, so the top eigenvalue of
+$\mathcal H_{m+1}$ is $\gamma_{m+1}$. Taking Rayleigh quotients
+in \eqref{eq:operator} proves the upper estimate in
+\eqref{eq:hermite}. It also shows that a top unit eigenvector of
+$A$ attains that expansion up to $O(u^2)$ among real polynomials.
+The remaining question is whether integral, separated roots can
+give the same leading term.
+
+\subsection{Rounding the extremizing eigenpolynomial}
+
+Let $\rho_1<\cdots<\rho_{m+1}$ be the roots of $K_{m+1}^n$.
+By the compression argument, $Q_i(x)=\prod_{j\ne i}(x-\rho_j)$
+are pairwise orthogonal eigenpolynomials of $A$ with eigenvalues
+$\rho_i-np$. The row sum bound gives
+\[
+ |\rho_i-np|\le m+2\sqrt{mV}=o(V).
+\]
+Since $np,nq\ge V\to\infty$, these roots are eventually at least
+two units from either grid endpoint.
+
+Let $\partial$ denote ordinary differentiation on our polynomial
+space. Taylor translation gives $\partial=\log(I+\Delta)$ as a
+finite nilpotent series. Thus $\norm\partial=O(u)$ by
+\eqref{eq:shift}. For a monic real-rooted polynomial
+$Q=\prod_i(x-\eta_i)$ of degree at most $m$, let $Q_{\widehat i}$
+omit its $i$th factor. Expanding the two derivatives cancels every
+cross term in the identity
+\[
+ \sum_i Q_{\widehat i}^2=(Q')^2-QQ''.
+\]
+Taking expectations and applying Cauchy--Schwarz yields
+\begin{equation}\label{eq:delete}
+ \sum_i\norm{Q_{\widehat i}}^2\le C_0\norm Q^2,\qquad
+ C_0=2\norm\partial^2=O(u^2).
+\end{equation}
+Write $Q_{ij}$ for the monic product omitting $\rho_i,\rho_j$.
+For $i\ne j$, orthogonality and \eqref{eq:delete} imply
+\[
+ |\rho_i-\rho_j|\norm{Q_{ij}}=\norm{Q_i-Q_j}\ge\norm{Q_i},
+ \qquad \norm{Q_{ij}}\le\sqrt{C_0}\norm{Q_i}.
+\]
+All gaps therefore eventually exceed four.
+
+Choose $Q=Q_{m+1}$, omitting the largest root. Round each root
+independently to one of its neighboring integers with expectation
+equal to the original root. Integral roots stay fixed. Each new
+root is in $\{1,\ldots,n\}$ and all gaps are at least two. Denote
+the rounded monic product by $P$. In the expansion of $P-Q$
+in the centered rounding errors, different subsets are orthogonal
+under rounding expectation, by independence. Each error has
+variance at most $1/4$. Iterating \eqref{eq:delete} over ordered
+deletions counts each subset of size $l$ exactly $l!$ times, so
+\begin{align*}
+ \E_{\mathrm{round}}\norm{P-Q}^2
+ &\le\sum_{l=1}^m4^{-l}\sum_{|S|=l}\norm{Q_{\widehat S}}^2\\
+ &\le\sum_{l=1}^m\frac{(C_0/4)^l}{l!}\norm Q^2
+ \le(\exp(C_0/4)-1)\norm Q^2 .
+\end{align*}
+Some admissible rounding hence has relative norm error $O(u)$.
+It can also be chosen successively by minimizing the conditional
+expected squared error at each step. The unit normalizations differ
+by $O(u)$, so their quadratic forms in \eqref{eq:rayexp} differ
+by $O(u^2)$ since $\norm T=O(u)$. Subtracting one from the
+rounded roots gives legal $a_i$ in \eqref{eq:perturb}. This
+attains the leading term and proves \eqref{eq:hermite}.
+
+Finally $\gamma_{m+1}\le2\sqrt m$ by row sums. Testing the unit
+vector constant on the last $l=\lfloor\sqrt m\rfloor$ entries
+and zero elsewhere gives a lower bound
+$2(1-1/l)\sqrt{m-l+1}$. Hence if also $m\to\infty$,
+$\mathcal R_{n,m,p}=1+(1+o(1))\sqrt{m/V}$. This completes the
+proof of Theorem~\ref{thm:asym}.
+
+\section{Fair bias and matched query power}\label{sec:fair}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fair}]
+Set $m=r$, $p=q=1/2$. The upper bound is \eqref{eq:square}
+with $W=M_r$. The case $m=0$ is exact. Write
+$N=n+1$, $d=n-2m$ and use the notation of \eqref{eq:gram}.
+Every fair binomial point mass is at most $1/\sqrt N$.
+For even $n$ this follows by induction from $n=0$, since the
+ratio of the central masses at $n+2$ and $n$ is
+$(n+1)/(n+2)\le\sqrt{(n+1)/(n+3)}$. For odd $n$ the maximum
+equals the central mass at $n+1$.
+
+If $d+1<\sqrt N/2$, symmetry leaves at most $d$ middle sites
+between the two tails, whence
+\[
+ F_m\ge\frac12-\frac d{2\sqrt N}\ge\frac14.
+\]
+Thus independence suffices. In the complementary range
+\[
+ e=1-\frac m{N-m}=\frac{2(d+1)}{N+d+1}
+ \ge\frac1{\sqrt N+1/2},\qquad Ne^2\ge4/9 .
+\]
+In \eqref{eq:parts} the summation identity holds for every $e$,
+and now $e_j-e_{j+1}=N/((N-j)(N-j-1))\le4/N$.
+For $R=v_m^2/W$ this gives $R^2\le Z^2\le eR+4/N$.
+Thus $(R/e)^2\le R/e+9$ and $R/e\le4$.
+
+The cross term in \eqref{eq:gram} vanishes and $E=\sum_j e_j y_j^2$.
+Weighted Cauchy--Schwarz applied to \eqref{eq:endpoints} gives
+\[
+ P(n)^2\le E\sum_j v_j^2 e_j=RWE,\qquad
+ P(n+1)^2\le E\sum_j v_j^2 a_j^2/e_j\le4WE/e .
+\]
+Consequently $P(n)P(n+1)\le 2\sqrt{R/e}\,WE\le4WE$ for
+each paired vertex. Normalization proves the lower bound.
+Equation \eqref{eq:small} gives the stated asymptotic.
+\end{proof}
+
+\begin{corollary}[Construction C4 of Shen and Choi]\label{cor:C4}
+The optimal matched query power of the linear program in
+\emph{Oracle Distillation} satisfies
+\[
+ \frac1{4M_r}\le\eta_{\mathrm{C4}}\le\frac1{M_r},\qquad
+ \eta_{\mathrm{C4}}M_r=1-O(r/n)\quad(r=o(n)).
+\]
+\end{corollary}
+\begin{proof}
+In \cite[(20)--(23), (31) and Table II]{SC} the program maximizes
+the mass $p_0$ of weight zero over probabilities $p_w$ on
+$\{0,\ldots,n\}$. Its constraints prescribe the fair binomial
+expectations of the binary Krawtchouk polynomials of orders zero
+through $2r$. These are a basis of the polynomials of degree at
+most $2r$, since the degrees are distinct. Equivalently the fair
+expectations of all positive orders vanish, as follows by averaging
+the generating function $(1-z)^w(1+z)^{n-w}$ over fair weights.
+The exchangeability argument of Section~\ref{sec:moment} and
+complementation give $\eta_{\mathrm{C4}}=M(n,2r,1/2)$.
+Theorem~\ref{thm:fair} applies, with $r=0$ interpreted as the
+mass-only program.
+\end{proof}
+
+For growing sublinear $r$, Table II of \cite{SC} gives a lower
+bound $M_r^{-(1+o(1))}$, and for linear $r$ in the indicated
+small-density range it allows an exponential loss. The corollary
+replaces those losses by at most four for every admissible $r$.
+It sharpens the guarantee for the linear program. It supplies no
+closed-form state preparation procedure and makes no assertion
+about query power outside this program.
+
+
+\section{What the comparisons determine}\label{sec:limits}
+
+The four questions of PYY \cite[Section 6]{PYY} have different
+answers at different scales.
+\begin{enumerate}
+\item The first asks for the value outside the original small-degree
+range. Theorem~\ref{thm:finite} gives the order with absolute
+constants over all parameters. Theorem~\ref{thm:reduce} gives
+an exact reduction in the region where conditioning shortens the
+problem. A closed expression for all finite values remains open.
+\item For the ratio to the relaxed optimum, \eqref{eq:window}
+gives the exponential loss and transition width, and
+\eqref{eq:small} gives convergence to one at small degrees.
+An exact general ratio or an equivalent throughout the linear
+regime remains open.
+\item For similarity, Proposition~\ref{prop:lattice} resolves
+a dual zero-counting formulation and \eqref{eq:closeness} gives
+a norm comparison at small degrees. Weak convergence of roots
+does not determine local interpolation weights. Similarity of
+the primal optimizing laws remains open.
+\item For the one-sided perturbation, \eqref{eq:hermite} gives the
+sharp first-order asymptotic with integral roots for $m=o(npq)$.
+The exact best ratio at positive limiting $m/(npq)$ remains open.
+\end{enumerate}
+In particular the two costs in \eqref{eq:small} and
+\eqref{eq:hermite} can differ in order. Centering removes a linear
+term that survives when all pairs move in the same direction.
+
+\appendix
+
+\section{An elementary estimate from gaps in the grid}\label{app:gaps}
+
+There is a shorter route to exponential accuracy that bypasses the
+tridiagonal estimate. Write $\mathcal H_s=\sum_{i=1}^s1/i$ in this
+appendix, including $\mathcal H_0=0$.
+Take a monic minimizing success product and strip off the maximal
+initial string of zeros $0,\ldots,z-1$. Then $s=n-z=d+2j$ for
+some $0\le j\le m$ and
+\begin{equation}\label{eq:gaps}
+ M\ge\frac{p^n}{(2+\mathcal H_s)F_j}
+       \ge\frac{U}{2+\mathcal H_n}.
+\end{equation}
+To see this, write the unnormalized product as
+$x(x-1)\cdots(x-z+1)f(x-z)$. Cancelling factorials reduces its
+normalized expectation to $p^z\E_{s,p}f/f(s)$. If $s=0$ we are
+done. Otherwise the nonzero grid sites $T$ of $f$ contain both
+$0$ and $s$. Replace each pair $(x-a)(x-a-1)$ by
+$(x-a-1/2)^2$ to get a square $g$. Write
+$W_i(h)=\binom si p^i q^{s-i}h(i)$.
+
+At a nonzero site, a pair whose nearer end has distance $l\ge1$
+contributes a ratio $1+1/(4l(l+1))$. There are at most two pairs
+per distance, so $1\le g(i)/f(i)\le\exp(1/2)<2$. At a zero $i$
+the corresponding pair contributes $1/4$ to $g(i)$, its mate is
+one unit away, and the other factors satisfy the same ratio bound.
+Using the full product of grid distances gives
+\begin{align*}
+ W_i(f)&=\frac{s!p^iq^{s-i}}{\prod_{u\in T\setminus\{i\}}|i-u|}
+                   &&(i\in T),\\
+ W_i(g)&\le\frac{s!p^iq^{s-i}}{2\prod_{u\in T}|i-u|}
+                   &&(i\notin T).
+\end{align*}
+For consecutive nonzeros $l<r$ the function
+\[
+ v(x)=\frac{s!p^xq^{s-x}}{\prod_{u\in T\setminus\{l,r\}}|x-u|}
+\]
+is log-convex on $[l,r]$, since the second derivative of its
+logarithm is a sum of reciprocal squares. Its endpoint values
+are $(r-l)W_l(f)$ and $(r-l)W_r(f)$. The chord bound gives
+\[
+ W_i(g)\le\frac12\left(\frac{W_l(f)}{i-l}
+                    +\frac{W_r(f)}{r-i}\right)\qquad(l<i<r).
+\]
+Each nonzero borders at most two gaps. Summation yields
+$\E_{s,p} g\le (2+\mathcal H_s)\E_{s,p} f$. Now $g(s)\ge f(s)$,
+so applying \eqref{eq:square} to $g$ proves \eqref{eq:gaps}.
+
+\section{Finite certificates}\label{app:checks}
+
+\subsection{Strict inequalities and stable values}
+
+At $(n,k,p)=(4,2,1/2)$, the success polynomial $(x-1)(x-2)/6$
+and masses $(1/3,1/2,1/6)$ at $(1,2,4)$ give the common objective
+$1/6$, whereas $B=U=1/5$. The same bounds at length five are
+attained at $1/6$. For the example $(12,8,1/4)$ of Section~1, the
+success zeros are $0,1,2,3,4,5,7,8$. In that order followed by
+site $12$, an attaining vector of weights is
+\[
+ \frac{1}{655360}
+ (20115,88560,131472,213840,66825,118800,14256,1485,7).
+\]
+The entries sum to one after normalization and their binomial
+moments through order eight are $\binom{12}j4^{-j}$. The dual
+product vanishes at all the displayed sites except $12$, so its
+normalized expectation is the last mass. Formula \eqref{eq:bounds}
+gives the two larger values in Section~1.
+
+For $p=1/4$ the following tuples certify exact stabilization,
+where $s=t_d$, $R_j=R_j(d,1/4)$ and $R_\infty$ is the common
+value from $s$ onward.
+\begin{center}
+\begin{tabular}{clrrr}
+\toprule
+$d$ & $T$ & $b_0$ & $R_\infty$ & $R_{s-1}$\\
+\midrule
+4 & $1,2,3,6$ & 9 & $896/5$ & $256$\\
+6 & $1,2,3,4,5,10$ & 15 & $45056/21$ & $16384/7$\\
+8 & $1,2,3,4,5,6,9,14$ & 20 & $14467072/715$ & $229376/11$\\
+9 & $1,2,3,4,5,6,7,10,15$ & 23 & $10289152/143$ & $7798784/99$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are the details of the certificates. Set $a=1/3$ and
+$H(x)=\sum_i(-1)^{t_i+1}a^{-t_i}L_i(x)$ for the cardinal
+polynomials on $T$. The signs align at zero by \eqref{eq:parity},
+so $1+H(0)=1+\sum_i b_i(T)$. For any $n\ge s$ define the
+failure-count weights
+\begin{equation}\label{eq:weights}
+ w_x=\binom nx p^n\bigl(a^{-x}+(-1)^x H(x)\bigr),
+       \qquad 0\le x\le n .
+\end{equation}
+The alternating sum $\sum_x(-1)^x\binom nx G(x)$ vanishes for
+every polynomial of degree less than $n$, since it is a signed
+$n$th forward difference. Apply this to $H$ times each polynomial
+of degree at most $n-d$. The weights thus have the required moments,
+including total mass. For positivity at $x\ge1$ it suffices to
+check $1+(-a)^x H(x)\ge0$. Direct substitution below $b_0$
+gives 63 inequalities across the four rows. For $x\ge b_0>s$,
+\[
+ a^x|H(x)|\le a^x x^{d-1}
+   \sum_i\frac{a^{-t_i}}{\prod_{j\ne i}|t_i-t_j|}.
+\]
+In each row the right side at $b_0$ is at most one and
+$a(1+1/b_0)^{d-1}<1$, so the bound decreases. This proves
+attainment at every $n\ge s$. For the costs at length $s-1$,
+enumerate $t_i=i+2v_i$ with
+$0\le v_1\le\cdots\le v_d\le\lfloor(s-1-d)/2\rfloor$ in
+\eqref{eq:cost}. The 108 tuples in total give the strict
+comparisons displayed. Monotonicity now gives
+$N_d=6,10,14,15$, respectively.
+
+\subsection{Reproducible arithmetic checks}
+
+The accompanying \texttt{verify\_certificates.py} uses integers
+and rational numbers. It reconstructs primal interpolation weights
+and checks all binomial moments for 630 triples with $1\le n\le12$.
+A separate enumeration takes $1\le d\le12$, $0\le2m\le16-d$,
+all reduced biases of denominator at most ten, and the additional
+biases $i/(d+2i-1)$ for $1\le2i\le16-d$. It evaluates every
+paired product, comparing \emph{all} maximizing indices. There are
+$135278$ products in $2145$ triples, including $145$ tied maxima,
+$487$ triples with largest maximizer below $m$ and $1361$ strict
+inequalities $M<U$.
+
+Further tests include extreme biases, the fair ratio through
+$n=20$, exact tridiagonal entries and rational elimination pivots,
+the central likelihood inequalities, the gap estimate and the
+contact moments of the two omitted laws. Direct enumeration in
+\eqref{eq:perturb} gives $5/4$, $683/500$, $180/103$ for
+$(n,m,p)=(25,1,1/2),(40,2,1/3),(24,3,1/2)$, respectively.
+
+An auxiliary test of \eqref{eq:weights} uses six finite
+interpolation examples related to \cite{SZ}. For $d\ge2$ remove
+the constant at infinity from
+$(1-z^2)(z-a)^{d-2}/(1-az)^d$. The resulting proper rational
+function has coefficients $(-1)^d a^x H(x)$ with $\deg H<d$,
+by expansion in powers of $(1-az)^{-1}$. Dividing $H$ by the
+largest $a^x|H(x)|$ over $1\le x\le n$ enforces the signs in
+these examples. The negative test adds $x^4$ before this division
+at $n=12$, $d=4$, $a=1/3$. Moments through seven survive but the
+eighth binomial moment changes by $360855/2136997888$. These
+checks test finite identities independently of the proofs of the
+uniform bounds and limits.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BGP}
+I. Benjamini, O. Gurel-Gurevich and R. Peled.
+On $K$-wise independent distributions and Boolean functions.
+Extended abstract (2012). \arxivref{1201.3261v1}.
+
+\bibitem{BEKK}
+D. Berend, P. A. Ernst, A. Kontorovich and R. Kumar.
+Exact expressions for the maximal probability that all $k$-wise
+independent bits are 1.
+\emph{Journal of Theoretical Probability} \textbf{39} (2026), article 58.
+\doiref{10.1007/s10959-026-01487-4}. \arxivref{2407.18688v1}.
+
+\bibitem{DS}
+P. D. Dragnev and E. B. Saff.
+A problem in potential theory and zero asymptotics of Krawtchouk
+polynomials. \emph{Journal of Approximation Theory} \textbf{102} (2000), 120--140.
+\doiref{10.1006/jath.1999.3366}.
+
+\bibitem{Hermann}
+R. Hermann. Reflection of optimal supports for $k$-wise independent
+bits. Preprint (2026). \arxivref{2609.25595v1}.
+
+\bibitem{HSZ}
+S. Houache, O. Szehr and R. Zarouf.
+Sch\"affer's matrix inequality: the exact asymptotic constant.
+Preprint (2026). \arxivref{2608.20217v1}.
+
+\bibitem{KVA}
+A. B. J. Kuijlaars and W. Van Assche.
+The asymptotic zero distribution of orthogonal polynomials with
+varying recurrence coefficients.
+\emph{Journal of Approximation Theory} \textbf{99} (1999), 167--197.
+\doiref{10.1006/jath.1999.3316}.
+
+\bibitem{Osm}
+I. Osmonaj. The motion and spread of optimal supports for $k$-wise
+independent bits. Zenodo, version 1.0 (2026).
+\doiref{10.5281/zenodo.25167832}.
+
+\bibitem{PYY}
+R. Peled, A. Yadin and A. Yehudayoff.
+The maximal probability that $k$-wise independent bits are all 1.
+\emph{Random Structures \& Algorithms} \textbf{38} (2011), 502--525.
+\doiref{10.1002/rsa.20329}. \arxivref{0801.0059v3}.
+
+\bibitem{SC}
+R. Shen and S. Choi. Oracle distillation.
+Preprint (2026). \arxivref{2609.31596v1}.
+
+\bibitem{SZ}
+O. Szehr and R. Zarouf. A constructive approach to Sch\"affer's
+conjecture. Preprint (2017). \arxivref{1705.10704v3}.
+
+\bibitem{WW}
+X.-S. Wang and R. Wong. Uniform asymptotics of the Meixner
+polynomials. Preprint, version 3 (2009). \arxivref{0811.2624v3}.
+\end{thebibliography}
+\end{document}
